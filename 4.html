@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Counter</title>
+    <style>
+        .container{
+            display: flex;
+            gap: 8px;
+            flex-direction: row;
+            justify-content: center;
+            align-items: center;
+        }
+        button{
+            background-color: white;
+            border: 2px solid black;
+            height: 100px;
+            width: 200px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <button id="dec"><h1>-</h1></button>
+        <div> <h1 id="score">0</h1></div>
+        <button id="icr"><h1>+</h1></button>
+    </div>
+    <script>
+        const decrease = document.getElementById('dec');
+        const increase = document.getElementById('icr');
+        const score = document.getElementById('score');
+        let value = Number(localStorage.getItem('score'));
+        if (Number.isNaN(value)) value = 0;
+        score.textContent = value;
+
+        increase.addEventListener('click', () => {
+            value++;
+            score.textContent = value;
+            localStorage.setItem('score', value);
+        });
+
+        decrease.addEventListener('click', () => {
+            value--;
+            score.textContent = value;
+            localStorage.setItem('score', value);
+        });
+    </script>
+</body>
+</html>
